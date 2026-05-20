@@ -68,11 +68,15 @@ old = []
 mode = 0 # Mode 0 is just command line. Mode 1 is insert. Mode 2 is visual
 cmdcap = False
 running = True
+cursor = "\033[10;5H"
 cursorPos = [0,0]
+curchar = ""
 
 insertKeys = ("i", "o")
 
 key = kb.Key()
+
+def update(cursorPos:list,cursor:str,currentChar:str):
 
 def getDirection(keyname: str):
     keyname = keyname.lower()
@@ -90,15 +94,21 @@ def move(oldX: int, oldY: int, applificationCoordinates: tuple):
     newX = oldX + applificationCoordinates[0]
     newY = oldY + applificationCoordinates[1]
 
+
+
 try:
 
     while running:
         waitKey = key.wait_for_key()
+        pressed_Keys = key.get_key()
+        
         if mode == 0:
             if waitKey in insertKeys:
                 mode = 1
+                cursor = "\033[10;5H"
             elif waitKey.lower().startswith("arrow"):
                 mode = 2
+
 
 
 
